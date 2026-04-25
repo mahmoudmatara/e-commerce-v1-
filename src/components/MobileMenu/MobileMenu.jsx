@@ -67,7 +67,7 @@ export default function MobileMenu() {
 
         <nav className="p-4 text-gray-700">
           <div className="space-y-1">
-            {["Home", "Shop", "Categories", "Brands"].map((item) => (
+            {["Home", "Products", "Categories", "Brands"].map((item) => (
               <Link
                 key={item}
                 className="flex items-center gap-3 px-4 py-3 rounded-xl font-medium hover:text-green-600 hover:bg-green-50 transition-colors"
