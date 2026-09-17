@@ -40,7 +40,7 @@ export async function addAdressCart(addressData :Address) {
             const res= await fetch(`https://ecommerce.routemisr.com/api/v1/addresses`,{
                     method :"POST",
                     headers :{token : userToken,"Content-Type":"application/json"},
-                    body :JSON.stringify({addressData})
+                    body :JSON.stringify(addressData)
                 })
                 const finalRespo =await res.json()
                 console.log("finalRespoooo",finalRespo);
@@ -79,3 +79,28 @@ export async function deleteAdressCart(id :string) {
         else{
             return { status: "unauthorized", message: "pls try agin" };}
         }
+
+
+export async function updateProfileAction(profileData: {name: string; email: string; phone: string}) {
+
+    const userToken = await decodAuthTokenUser()
+
+    if(userToken){
+
+            try {
+            const res= await fetch(`https://ecommerce.routemisr.com/api/v1/users/updateMe/`,{
+                    method :"PUT",
+                    headers :{token : userToken,"Content-Type":"application/json"},
+                    body :JSON.stringify(profileData)
+                })
+                const data =await res.json()
+                console.log("updateMeeee",data);
+                return data
+            } catch (error) {
+                console.log('errorrrrr',error);
+                return { status: "error", error };
+            }
+    }
+    else{
+        return { status: "unauthorized", message: "Session ended, Pls Login Again" };}
+    }

@@ -4,9 +4,19 @@ import ProductCard from "../_components/ProductCard/ProductCard";
 import HeaderPage from "./../_components/HeaderPage/HeaderPage";
 import { FaBoxOpen } from "react-icons/fa6";
 
-export default async function shop() {
+export default async function shop({
+  searchParams,
+}: {
+  searchParams: Promise<{ subcategory?: string }>;
+}) {
+  const { subcategory } = await searchParams;
   const allproduct = await getAllallproduct();
-  console.log("Products Data:", allproduct);
+  const filteredProducts = subcategory
+    ? allproduct?.filter((product) =>
+        product.subcategory?.some((sub) => sub._id === subcategory)
+      )
+    : allproduct;
+  console.log("Products Data:", filteredProducts);
 
   return (
     <>
@@ -18,12 +28,12 @@ export default async function shop() {
       ></HeaderPage>
       <div className="container mx-auto px-4 py-8">
         <div className="mb-6 text-sm text-gray-500">
-          Showing {allproduct?.length || 0} products
+          Showing {filteredProducts?.length || 0} products
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-          {allproduct && allproduct.length > 0 ? (
-            allproduct.map((product) => (
+          {filteredProducts && filteredProducts.length > 0 ? (
+            filteredProducts.map((product) => (
               <ProductCard key={product._id} product={product} />
             ))
           ) : (

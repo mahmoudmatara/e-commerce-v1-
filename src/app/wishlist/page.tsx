@@ -29,7 +29,7 @@ interface Product {
 export default function Wishlist() {
   const [wishlistProducts, setWishlistProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const { countWishList, setcountWishList, setcountCart, countCart } =
+  const { countWishList, setcountWishList, setcountCart, countCart, setWishListIds } =
     useContext(CartContext);
 
   async function getWishlist() {
@@ -52,6 +52,7 @@ export default function Wishlist() {
       if (res.status === "success") {
         setWishlistProducts((prev) => prev.filter((item) => item._id !== id));
         setcountWishList(countWishList - 1);
+        setWishListIds((prev) => prev.filter((wid) => wid !== id));
         toast.success("Removed from wishlist");
       }
     } catch (error) {

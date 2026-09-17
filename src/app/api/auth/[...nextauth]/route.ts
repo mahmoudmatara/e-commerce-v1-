@@ -64,6 +64,10 @@ export const nextAuthConfig :NextAuthOptions ={
                 params.token.routeToken =params.user.CredentialsTkn 
                 params.token.id =params.user.id
             }
+            if(params.trigger === "update" && params.session?.user){
+                if(params.session.user.name) params.token.name = params.session.user.name
+                if(params.session.user.email) params.token.email = params.session.user.email
+            }
             // console.log("paramsssss",params);
             return params.token
         },
@@ -71,6 +75,7 @@ export const nextAuthConfig :NextAuthOptions ={
 
 
             params.session.user.id=params.token.id
+            params.session.user.routeToken=params.token.routeToken
 
             console.log("paramsssesion",params);
             

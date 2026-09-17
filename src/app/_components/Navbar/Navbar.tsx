@@ -9,22 +9,33 @@ import {
   FaShoppingCart,
 } from "react-icons/fa";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { BiUser } from "react-icons/bi";
 import { useSession } from "next-auth/react";
-import logoutbtn from "@/hooks/logOutBtn";
+import useLogout from "@/hooks/logOutBtn";
 import UserDropdown from "@/components/UserMenu/UserMenu";
 import { CartContext } from "@/context/Context";
 import { getAllCategores } from "@/api/services/routemisr.services";
 
 export default function Navbar() {
   const [categoresData, setCategoresData] = useState<any[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const router = useRouter();
   const { data: session, status } = useSession();
   const isLoading = status === "loading";
   const IsUserAuth = status === "authenticated";
   // const session = useSession();
   // const IsUserAuth = session.status === "authenticated";
-  const HandlLogOut = logoutbtn();
+  const HandlLogOut = useLogout();
   const { countCart, countWishList } = useContext(CartContext);
+
+  function handleSearchSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const trimmed = searchQuery.trim();
+    if (trimmed) {
+      router.push(`/search?q=${encodeURIComponent(trimmed)}`);
+    }
+  }
 
   // console.log(countCart);
   useEffect(() => {
@@ -53,10 +64,15 @@ export default function Navbar() {
               />
             </Link>
 
-            <form className="hidden lg:flex flex-1 max-w-2xl">
+            <form
+              className="hidden lg:flex flex-1 max-w-2xl"
+              onSubmit={handleSearchSubmit}
+            >
               <div className="relative w-full">
                 <input
                   type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search for products, brands and more..."
                   className="w-full px-5 py-3 pr-12 rounded-full border border-gray-200 bg-gray-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-500 transition-all text-sm"
                 />

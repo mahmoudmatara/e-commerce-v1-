@@ -11,13 +11,13 @@ import {
 import { FaRegEnvelope } from "react-icons/fa6";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
-import logoutbtn from "@/hooks/logOutBtn";
+import useLogout from "@/hooks/logOutBtn";
 
 export default function TopNav() {
   const { data, status } = useSession();
   const user = data?.user;
   const stateUser = status;
-  const logout = logoutbtn();
+  const logout = useLogout();
 
   return (
     <div className="hidden lg:block text-sm border-b border-gray-100 font-sans bg-white">

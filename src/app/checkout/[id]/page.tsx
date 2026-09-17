@@ -89,7 +89,7 @@ export default function CheckoutPage() {
           navigate.push("/allorders");
         }, 1500);
       } else {
-        const respo = await ckeckOutActionVisa(id, "", formData);
+        const respo = await ckeckOutActionVisa(id, undefined, formData);
         // console.log(respo);
         setcountCart(0);
         toast.success(respo.message || "Order placed successfully!", {

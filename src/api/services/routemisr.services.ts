@@ -1,85 +1,75 @@
 import { AllProductType, Brand, CategoriesType, Subcategory } from "../types";
 
 export async function getAllCategores(): Promise<CategoriesType[] | undefined> {
-    try {
-      const res = await fetch(
-        `https://ecommerce.routemisr.com/api/v1/categories`
-      );
-      const data = await res.json();
-      return data.data;
-    } catch (error: any) {
-      console.error("Fetch failed with cause:", error.cause || error);
-      return undefined;
+    const res = await fetch(
+      `https://ecommerce.routemisr.com/api/v1/categories`
+    );
+    if (!res.ok) {
+      throw new Error(`Failed to fetch categories (status ${res.status})`);
     }
+    const data = await res.json();
+    return data.data;
   }
 
   export async function getAllallproduct(): Promise<AllProductType[] | undefined> {
-    try {
-      const res = await fetch(
-        `https://ecommerce.routemisr.com/api/v1/products`
-      );
-      const data = await res.json();
-      return data.data;
-    } catch (error: any) {
-      console.error("Fetch failed with cause:", error.cause || error);
-      return undefined;
+    const res = await fetch(
+      `https://ecommerce.routemisr.com/api/v1/products`
+    );
+    if (!res.ok) {
+      throw new Error(`Failed to fetch products (status ${res.status})`);
     }
+    const data = await res.json();
+    return data.data;
   }
 
   export async function getSpecificProduct(id:string): Promise<AllProductType | undefined> {
-    try {
-      const res = await fetch(
-        `https://ecommerce.routemisr.com/api/v1/products/${id}`
-      );
-      const data = await res.json();
-      console.log(data);
-      
-      return data.data;
-    } catch (error: any) {
-      console.error("Fetch failed with cause:", error.cause || error);
+    const res = await fetch(
+      `https://ecommerce.routemisr.com/api/v1/products/${id}`
+    );
+    if (res.status === 404) {
       return undefined;
     }
+    if (!res.ok) {
+      throw new Error(`Failed to fetch product ${id} (status ${res.status})`);
+    }
+    const data = await res.json();
+    return data.data;
   }
 
   export async function getAllBrands(): Promise<{data: Brand[]} | undefined> {
-    try {
-      const res = await fetch(
-        `https://ecommerce.routemisr.com/api/v1/brands`
-      );
-      const data = await res.json();
-      return data;
-    } catch (error: any) {
-      console.error("Fetch failed with cause:", error.cause || error);
-      return undefined;
+    const res = await fetch(
+      `https://ecommerce.routemisr.com/api/v1/brands`
+    );
+    if (!res.ok) {
+      throw new Error(`Failed to fetch brands (status ${res.status})`);
     }
+    const data = await res.json();
+    return data;
   }
 
  export async function getSubCategoriesOnCategory(id:string): Promise<{data :Subcategory[], results: number} | undefined> {
-    try {
-      const res = await fetch(
-        `https://ecommerce.routemisr.com/api/v1/categories/${id}/subcategories`
-      );
-      const data = await res.json();
-      console.log(data);
-      return data;
-    } catch (error: any) {
-      console.error("Fetch failed with cause:", error.cause || error);
-      return undefined;
+    const res = await fetch(
+      `https://ecommerce.routemisr.com/api/v1/categories/${id}/subcategories`
+    );
+    if (!res.ok) {
+      throw new Error(`Failed to fetch subcategories for ${id} (status ${res.status})`);
     }
+    const data = await res.json();
+    return data;
   }
 
  export async function getSubCategoriey(id:string) {
-    try {
-      const res = await fetch(
-        `https://ecommerce.routemisr.com/api/v1/categories/${id}`
-      );
-      const data = await res.json();
-      console.log(data);
-      return data.data;
-    } catch (error: any) {
-      console.error("Fetch failed with cause:", error.cause || error);
+    const res = await fetch(
+      `https://ecommerce.routemisr.com/api/v1/categories/${id}`
+    );
+    if (res.status === 404) {
       return undefined;
     }
+    if (!res.ok) {
+      throw new Error(`Failed to fetch category ${id} (status ${res.status})`);
+    }
+    const data = await res.json();
+    return data.data;
   }
 
   export async function getAllOrdersUser(id:string){
@@ -94,4 +84,3 @@ export async function getAllCategores(): Promise<CategoriesType[] | undefined> {
       return undefined;
     }
   }
-

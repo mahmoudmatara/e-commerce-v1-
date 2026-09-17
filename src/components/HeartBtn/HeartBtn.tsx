@@ -4,7 +4,7 @@ import {
   deleteUsertWishList,
 } from "@/app/wishlist/wishlist.action";
 import { CartContext } from "@/context/Context";
-import { ReactNode, useContext, useState } from "react";
+import { ReactNode, useContext, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 interface AddProductBtn {
@@ -25,7 +25,13 @@ export default function WishlistButton({
   const [isLiked, setIsLiked] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const { countWishList, setcountWishList } = useContext(CartContext);
+  const { countWishList, setcountWishList, wishListIds, setWishListIds } =
+    useContext(CartContext);
+
+  useEffect(() => {
+    setIsLiked(wishListIds.includes(productId));
+  }, [wishListIds, productId]);
+
   async function handleToggleWishlist() {
     if (loading) return;
 
@@ -38,6 +44,7 @@ export default function WishlistButton({
         if (res.status === "success") {
           setIsLiked(false);
           setcountWishList(countWishList - 1);
+          setWishListIds((prev) => prev.filter((id) => id !== productId));
           toast.success(res.message, { position: "top-center" });
         } else {
           toast.error(res.message || "Failed to remove");
@@ -47,6 +54,7 @@ export default function WishlistButton({
         if (res.status === "success") {
           setIsLiked(true);
           setcountWishList(countWishList + 1);
+          setWishListIds((prev) => [...prev, productId]);
           toast.success(res.message, { position: "top-center" });
         } else {
           toast.error(res.message, { position: "top-center" });

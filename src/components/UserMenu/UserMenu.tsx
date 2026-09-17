@@ -10,14 +10,14 @@ import {
   FaGear,
   FaRightFromBracket,
 } from "react-icons/fa6";
-import logoutbtn from "@/hooks/logOutBtn";
+import useLogout from "@/hooks/logOutBtn";
 import { useSession } from "next-auth/react";
 
 export default function UserDropdown() {
   const [isOpen, setIsOpen] = useState(false);
   const { data } = useSession();
   const user = data?.user;
-  const logout = logoutbtn();
+  const logout = useLogout();
   return (
     <div className="hidden lg:block relative">
       <button
@@ -74,7 +74,7 @@ export default function UserDropdown() {
             <FaHeart className="text-gray-400" /> My Wishlist
           </Link>
           <Link
-            href="/profile/addresses"
+            href="/profile"
             className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-600 hover:text-primary-600 hover:bg-primary-50 transition-colors"
           >
             <FaAddressBook className="text-gray-400" /> Addresses

@@ -7,8 +7,10 @@ import { createContext, ReactNode, useEffect, useState } from "react";
 export const CartContext = createContext({
   countCart: 0,
   countWishList: 0,
+  wishListIds: [] as string[],
   setcountCart(num: number) {},
   setcountWishList(num: number) {},
+  setWishListIds(ids: string[] | ((prev: string[]) => string[])) {},
 });
 
 export default function CartContextProvider({
@@ -18,6 +20,7 @@ export default function CartContextProvider({
 }) {
   const [countCart, setcountCart] = useState(0);
   const [countWishList, setcountWishList] = useState(0);
+  const [wishListIds, setWishListIds] = useState<string[]>([]);
 
   async function getUserCart() {
     const res = await displayUserCart();
@@ -35,6 +38,7 @@ export default function CartContextProvider({
     const res = await displayUserWishList();
     // console.log("context from wishList", res);
     setcountWishList(res?.count);
+    setWishListIds(res?.data?.map((p: { _id: string }) => p._id) ?? []);
     // console.log(sum);
   }
   useEffect(() => {
@@ -44,7 +48,14 @@ export default function CartContextProvider({
 
   return (
     <CartContext.Provider
-      value={{ setcountCart, countCart, setcountWishList, countWishList }}
+      value={{
+        setcountCart,
+        countCart,
+        setcountWishList,
+        countWishList,
+        wishListIds,
+        setWishListIds,
+      }}
     >
       {children}
     </CartContext.Provider>

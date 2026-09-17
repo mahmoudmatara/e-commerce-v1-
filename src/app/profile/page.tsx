@@ -154,7 +154,7 @@ export default function AccountAddressesPage() {
                 <li>
                   <Link
                     className="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 bg-green-50 text-green-700"
-                    href="/profile/addresses"
+                    href="/profile"
                   >
                     <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-green-500 text-white">
                       <FaLocationDot className="text-sm" />
@@ -166,7 +166,7 @@ export default function AccountAddressesPage() {
                 <li>
                   <Link
                     className="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-gray-600 hover:bg-gray-50"
-                    href="/profile/setting"
+                    href="/profile/settings"
                   >
                     <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-gray-100 text-gray-500">
                       <FaGear className="text-sm" />

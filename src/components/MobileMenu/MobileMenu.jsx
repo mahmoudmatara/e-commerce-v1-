@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import {
   FaBars,
@@ -12,7 +13,18 @@ import {
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const router = useRouter();
   const toggleMenu = () => setIsOpen(!isOpen);
+
+  function handleSearchSubmit(e) {
+    e.preventDefault();
+    const trimmed = searchQuery.trim();
+    if (trimmed) {
+      setIsOpen(false);
+      router.push(`/search?q=${encodeURIComponent(trimmed)}`);
+    }
+  }
 
   return (
     <>
@@ -49,10 +61,12 @@ export default function MobileMenu() {
           </button>
         </div>
 
-        <form className="p-4 border-b border-gray-100">
+        <form className="p-4 border-b border-gray-100" onSubmit={handleSearchSubmit}>
           <div className="relative">
             <input
               type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search products..."
               className="w-full px-4 py-3 pr-12 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-500/20 focus:border-green-500 text-sm"
             />
